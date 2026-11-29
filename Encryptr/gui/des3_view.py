@@ -1,5 +1,6 @@
 import customtkinter as ctk
 from controller import des3_encrypt, des3_decrypt
+from database.history import log_text_operation
 
 class DES3View(ctk.CTkFrame):
     def __init__(self, parent):
@@ -153,6 +154,7 @@ class DES3View(ctk.CTkFrame):
             plaintext=text
         )
 
+        log_text_operation("TEXT_ENCRYPT", "3DES")
         output_text = f"Ciphertext:\n{result['ciphertext']}\n\n"
 
         if result.get("key1"):
@@ -201,6 +203,7 @@ class DES3View(ctk.CTkFrame):
                 self.set_output(output_text)
                 return
             
+            log_text_operation("TEXT_DECRYPT", "3DES")
             self.set_output(f"Plaintext:\n{result}")
 
         except Exception as e:

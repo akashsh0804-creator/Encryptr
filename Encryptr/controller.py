@@ -1,7 +1,7 @@
+import base64
 from crypto.DES_module import DES
 from crypto.AES_module import AES
 from crypto.ChaCha20_module import ChaCha20
-import base64
 
 #--------------------------------------------------------------------------------------------------------------
 #__________DES function__________

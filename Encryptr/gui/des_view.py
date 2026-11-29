@@ -1,12 +1,13 @@
 import customtkinter as ctk
 from controller import des_encrypt, des_decrypt
+from database.history import log_text_operation
 
 class DESView(ctk.CTkFrame):
     def __init__(self, parent):
         super().__init__(parent, fg_color="transparent", corner_radius=20)
         self.pack(fill= "both", expand= True, padx=20, pady=20)
 
-        # ---------- INPUT BOX ----------
+        #__________Input Box__________
         self.inputbox = ctk.CTkTextbox(
             self,
             corner_radius=8,
@@ -48,7 +49,7 @@ class DESView(ctk.CTkFrame):
             relheight=0.13
         )
 
-        # ---------- BUTTONS ----------
+        #__________Buttons__________
         self.encrypt = ctk.CTkButton(
             self,
             corner_radius=8,
@@ -85,7 +86,7 @@ class DESView(ctk.CTkFrame):
             relheight=0.13
         )
 
-        # ---------- OUTPUT BOX ----------
+        #__________Output Box__________
         self.outputbox = ctk.CTkTextbox(
             self,
             corner_radius=8,
@@ -104,7 +105,8 @@ class DESView(ctk.CTkFrame):
             relheight=0.4
         )
 
-    # ---------- ENCRYPTION ----------
+    #--------------------------------------------------------------------------------------------------------------
+    #__________Encryption__________
     def encrypt_action(self):
         text = self.inputbox.get("1.0", "end").strip()
         key_or_password = self.pass_inputbox.get()
@@ -121,6 +123,7 @@ class DESView(ctk.CTkFrame):
             key=key_or_password if key_or_password else None
         )
 
+        log_text_operation("TEXT_ENCRYPT", "DES")
         output_text = f"Ciphertext:\n{result['ciphertext']}\n\n"
 
         if result.get("key"):
@@ -128,7 +131,7 @@ class DESView(ctk.CTkFrame):
 
         self.set_output(output_text)
 
-    # ---------- DECRYPTION ----------
+    #__________Decryption__________
     def decrypt_action(self):
         text = self.inputbox.get("1.0", "end").strip()
         user_key = self.pass_inputbox.get()
@@ -150,19 +153,22 @@ class DESView(ctk.CTkFrame):
                 self.set_output("Enter password or key")
                 return
             
+            log_text_operation("TEXT_DECRYPT", "DES")
             self.set_output(f"Plaintext:\n{result}")
 
         except Exception as e:
             self.set_output(f"Error:\n{str(e)}")
 
-    # ---------- SETTING OUTPUT ----------
+    #--------------------------------------------------------------------------------------------------------------
+    #__________Setting Output__________
     def set_output(self, text):
         self.outputbox.configure(state="normal")
         self.outputbox.delete("1.0","end")
         self.outputbox.insert("end", text)
         self.outputbox.configure(state="disabled")
 
-    # ---------- DECORATION ----------
+    #--------------------------------------------------------------------------------------------------------------
+    #__________Decoration__________
     def clear_placeholder(self, event):
         current_text = self.inputbox.get("1.0", "end").strip()
 

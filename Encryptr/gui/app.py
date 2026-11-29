@@ -3,6 +3,8 @@ from gui.des_view import DESView
 from gui.des3_view import DES3View
 from gui.aes_view import AESView
 from gui.chacha20_view import ChaCha20View
+from gui.file_view import FileView
+from gui.history_view import HistoryView
 
 class EncryptrApp(ctk.CTk):
     def __init__(self):
@@ -15,10 +17,10 @@ class EncryptrApp(ctk.CTk):
 
         self.configure(fg_color="#c6ac8f")
 
-        # ---------- UI CONTROLS (ON TOP) ----------
+        #__________UI Controls (On Top)__________
         self.encryption_options = ctk.CTkOptionMenu(
             self,
-            values=["HOME", "DES", "3DES", "AES", "ChaCha20"],
+            values=["HOME", "DES", "3DES", "AES", "ChaCha20", "File Encryption", "File History"],
             corner_radius=8,
             fg_color="#F5ECD2",
             button_color="#ED254E",
@@ -30,9 +32,9 @@ class EncryptrApp(ctk.CTk):
             font=("Arial", 13),
             command=self.encryption
         )
-        self.encryption_options.place(relx=0.5, rely=0.05, anchor="n", relwidth=0.17)
+        self.encryption_options.place(relx=0.5, rely=0.05, anchor="n", relwidth=0.23)
 
-        # ---------- CONTENT CONTAINER ----------
+        #__________Content Container__________
         self.content_frame = ctk.CTkFrame(
             self,
             fg_color="#E3D5B8"
@@ -45,7 +47,7 @@ class EncryptrApp(ctk.CTk):
             relheight=0.65
         )
 
-        # ---------- LABEL ----------
+        #__________Label__________
         self.label = ctk.CTkLabel(
             self,
             text="ENCRYPTR",
@@ -58,7 +60,7 @@ class EncryptrApp(ctk.CTk):
             anchor="center"
         )
 
-    # ---------- CONTENT HANDLING ----------
+    #__________Content Handling__________
     def content_clear(self):
         for widget in self.content_frame.winfo_children():
             widget.destroy()
@@ -75,5 +77,9 @@ class EncryptrApp(ctk.CTk):
                 AESView(self.content_frame)
             case "ChaCha20":
                 ChaCha20View(self.content_frame)
+            case "File Encryption":
+                FileView(self.content_frame)
+            case "File History":
+                HistoryView(self.content_frame)
             case _:
                 pass
